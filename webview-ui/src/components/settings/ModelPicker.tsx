@@ -221,15 +221,15 @@ export const ModelPicker = ({
 							<ChevronsUpDown className="opacity-50" />
 						</Button>
 					</PopoverTrigger>
-					<PopoverContent className="p-0 w-[var(--radix-popover-trigger-width)]">
-						<Command>
+					<PopoverContent className="p-0 overflow-hidden rounded-md w-[var(--radix-popover-trigger-width)]">
+						<Command className="rounded-md overflow-hidden">
 							<div className="relative">
 								<CommandInput
 									ref={searchInputRef}
 									value={searchValue}
 									onValueChange={setSearchValue}
 									placeholder={t("settings:modelPicker.searchPlaceholder")}
-									className="h-9 mr-4"
+									className="h-9 pr-8"
 									data-testid="model-input"
 								/>
 								{searchValue.length > 0 && (
@@ -241,7 +241,7 @@ export const ModelPicker = ({
 									</div>
 								)}
 							</div>
-							<CommandList>
+							<CommandList className="rounded-b-md">
 								<CommandEmpty>
 									{searchValue && (
 										<div className="py-2 px-1 text-sm">
