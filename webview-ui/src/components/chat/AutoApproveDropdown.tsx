@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 import { useExtensionState } from "@/context/ExtensionStateContext"
 
-import { useAppTranslation } from "@/i18n/TranslationContext"
+import { useTranslation } from "react-i18next"
 
 import { useAutoApprovalToggles } from "@/hooks/useAutoApprovalToggles"
 import { useAutoApprovalState } from "@/hooks/useAutoApprovalState"
@@ -26,7 +26,7 @@ interface AutoApproveDropdownProps {
 export const AutoApproveDropdown = ({ disabled = false, triggerClassName = "" }: AutoApproveDropdownProps) => {
 	const [open, setOpen] = React.useState(false)
 	const portalContainer = useRooPortal("roo-portal")
-	const { t } = useAppTranslation()
+	const { t } = useTranslation(["chat", "settings"])
 
 	const {
 		autoApprovalEnabled,
@@ -152,7 +152,7 @@ export const AutoApproveDropdown = ({ disabled = false, triggerClassName = "" }:
 					data-testid="auto-approve-dropdown-trigger"
 					className={cn(
 						"inline-flex items-center gap-1.5 relative whitespace-nowrap px-1.5 py-1 text-xs",
-						"bg-transparent border border-[rgba(255,255,255,0.08)] rounded-md text-vscode-foreground",
+						"bg-transparent border border-[rgba(255,255,255,0.08)] rounded-xs text-vscode-foreground",
 						"transition-all duration-150 focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder focus-visible:ring-inset",
 						"max-[300px]:shrink-0",
 						disabled
@@ -272,10 +272,10 @@ export const AutoApproveDropdown = ({ disabled = false, triggerClassName = "" }:
 							}}>
 							<ToggleSwitch
 								checked={effectiveAutoApprovalEnabled}
-								aria-label="Toggle auto-approval"
+								aria-label={t("chat:autoApprove.toggleAriaLabel")}
 								onChange={handleAutoApprovalToggle}
 							/>
-							<span className={cn("text-sm font-bold select-none")}>Enabled</span>
+							<span className={cn("text-sm font-bold select-none")}>{t("chat:autoApprove.enabled")}</span>
 						</label>
 					</div>
 				</div>

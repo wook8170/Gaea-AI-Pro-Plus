@@ -380,7 +380,7 @@ describe("CloudSettingsService", () => {
 
 			expect(result).toBe(true)
 
-			expect(fetch).toHaveBeenCalledWith("https://app.roocode.com/api/extension-settings", {
+			expect(fetch).toHaveBeenCalledWith("https://app.gaea-ai-pro-plus.com/api/extension-settings", {
 				headers: {
 					Authorization: "Bearer valid-token",
 				},

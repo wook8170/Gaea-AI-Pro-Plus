@@ -150,7 +150,21 @@ export async function activate(context: vscode.ExtensionContext) {
 	const mdmService = await MdmService.createInstance(cloudLogger)
 
 	// Initialize i18n for internationalization support.
-	initializeI18n(context.globalState.get("language") ?? formatLanguage(vscode.env.language))
+	// 한국어(Gaea AI Pro+) 환경을 우선 고려하여 i18n 초기화
+	const defaultLanguage = formatLanguage(vscode.env.language)
+	let savedLanguage = context.globalState.get<string>("language")
+
+	// Gaea AI Pro+ 브랜딩 및 한글화 우선 정책:
+	// 리브랜딩 후 최초 1회는 영문(en) 설정을 한국어(ko)로 자동 보정합니다.
+	// 이후 사용자가 설정을 변경하는 것은 이 플래그에 의해 존중됩니다.
+	const migrationKey = "languageMigratedToKo"
+	if (!context.globalState.get<boolean>(migrationKey)) {
+		savedLanguage = "ko"
+		context.globalState.update("language", savedLanguage)
+		context.globalState.update(migrationKey, true)
+	}
+
+	initializeI18n(savedLanguage)
 
 	// Initialize terminal shell execution handlers.
 	TerminalRegistry.initialize()

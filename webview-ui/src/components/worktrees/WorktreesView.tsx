@@ -166,7 +166,7 @@ export const WorktreesView = () => {
 					<p>{t("worktrees:subfolderNotSupported")}</p>
 					<p>
 						{t("worktrees:gitRoot")}:{" "}
-						<code className="bg-vscode-input-background p-1 rounded-md">{gitRootPath}</code>
+						<code className="bg-vscode-input-background p-1 rounded-xs">{gitRootPath}</code>
 					</p>
 				</div>
 			</div>
@@ -213,7 +213,7 @@ export const WorktreesView = () => {
 						{worktrees.map((worktree) => (
 							<div
 								key={worktree.path}
-								className={`p-2.5 px-3.5 rounded-xl hover:bg-vscode-list-hoverBackground border border-transparent ${
+								className={`p-2.5 px-3.5 rounded-xs hover:bg-vscode-list-hoverBackground border border-transparent ${
 									worktree.isCurrent
 										? " bg-vscode-list-activeSelectionBackground border-vscode-list-activeSelectionForeground/20"
 										: "cursor-pointer"

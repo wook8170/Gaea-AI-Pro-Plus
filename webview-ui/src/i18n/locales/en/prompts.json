@@ -8,13 +8,13 @@
 		"editModesConfig": "Edit modes configuration",
 		"editGlobalModes": "Edit Global Modes",
 		"editProjectModes": "Edit Project Modes (.roomodes)",
-		"createModeHelpText": "Modes are specialized personas that tailor Roo's behavior. <0>Learn about Using Modes</0> or <1>Customizing Modes.</1>",
+		"createModeHelpText": "Modes are specialized personas that tailor Gaea AI Pro+'s behavior. <0>Learn about Using Modes</0> or <1>Customizing Modes.</1>",
 		"selectMode": "Search modes",
 		"noMatchFound": "No modes found"
 	},
 	"apiConfiguration": {
-		"title": "API Configuration",
-		"select": "Select which API configuration to use for this mode"
+		"title": "API 구성",
+		"select": "이 모드에 사용할 API 구성을 선택하세요"
 	},
 	"tools": {
 		"title": "Available Tools",
@@ -33,7 +33,7 @@
 	"roleDefinition": {
 		"title": "Role Definition",
 		"resetToDefault": "Reset to default",
-		"description": "Define Roo's expertise and personality for this mode. This description shapes how Roo presents itself and approaches tasks."
+		"description": "Define Gaea AI Pro+'s expertise and personality for this mode. This description shapes how Gaea AI Pro+ presents itself and approaches tasks."
 	},
 	"description": {
 		"title": "Short description (for humans)",
@@ -42,7 +42,7 @@
 	},
 	"whenToUse": {
 		"title": "When to Use (optional)",
-		"description": "Guidance for Roo for when this mode should be used. This helps the Orchestrator choose the right mode for a task.",
+		"description": "Guidance for Gaea AI Pro+ for when this mode should be used. This helps the Orchestrator choose the right mode for a task.",
 		"resetToDefault": "Reset to default 'When to Use' description"
 	},
 	"customInstructions": {
@@ -84,9 +84,9 @@
 		"resetPrompt": "Reset {{promptType}} prompt to default",
 		"prompt": "Prompt",
 		"enhance": {
-			"apiConfiguration": "API Configuration",
-			"apiConfigDescription": "You can select an API configuration to always use for enhancing prompts, or just use whatever is currently selected",
-			"useCurrentConfig": "Use currently selected API configuration",
+			"apiConfiguration": "API 구성",
+			"apiConfigDescription": "프롬프트 향상에 항상 사용할 API 구성을 선택하거나 현재 선택된 구성을 그대로 사용할 수 있습니다",
+			"useCurrentConfig": "현재 선택된 API 구성 사용",
 			"testPromptPlaceholder": "Enter a prompt to test the enhancement",
 			"previewButton": "Preview Prompt Enhancement",
 			"testEnhancement": "Test Enhancement",
@@ -94,14 +94,14 @@
 			"includeTaskHistoryDescription": "When enabled, the last 10 messages from the current conversation will be included as context when enhancing prompts, helping to generate more relevant and context-aware suggestions."
 		},
 		"condense": {
-			"apiConfiguration": "API Configuration for Context Condensing",
-			"apiConfigDescription": "Select which API configuration to use for context condensing operations. Leave unselected to use the current active configuration.",
-			"useCurrentConfig": "Use currently selected API configuration"
+			"apiConfiguration": "컨텍스트 압축용 API 구성",
+			"apiConfigDescription": "컨텍스트 압축 작업에 사용할 API 구성을 선택합니다. 선택하지 않으면 현재 활성 구성을 사용합니다.",
+			"useCurrentConfig": "현재 선택된 API 구성 사용"
 		},
 		"types": {
 			"ENHANCE": {
 				"label": "Enhance Prompt",
-				"description": "Use prompt enhancement to get tailored suggestions or improvements for your inputs. This ensures Roo understands your intent and provides the best possible responses. Available via the ✨ icon in chat."
+				"description": "Use prompt enhancement to get tailored suggestions or improvements for your inputs. This ensures Gaea AI Pro+ understands your intent and provides the best possible responses. Available via the ✨ icon in chat."
 			},
 			"CONDENSE": {
 				"label": "Context Condensing",
@@ -166,7 +166,7 @@
 		},
 		"roleDefinition": {
 			"label": "Role Definition",
-			"description": "Define Roo's expertise and personality for this mode."
+			"description": "Define Gaea AI Pro+'s expertise and personality for this mode."
 		},
 		"description": {
 			"label": "Short description (for humans)",
@@ -174,7 +174,7 @@
 		},
 		"whenToUse": {
 			"label": "When to Use (optional)",
-			"description": "Guidance for Roo for when this mode should be used. This helps the Orchestrator choose the right mode for a task."
+			"description": "Guidance for Gaea AI Pro+ for when this mode should be used. This helps the Orchestrator choose the right mode for a task."
 		},
 		"tools": {
 			"label": "Available Tools",

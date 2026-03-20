@@ -193,7 +193,7 @@ export const SelectDropdown = React.memo(
 					data-testid="dropdown-trigger"
 					className={cn(
 						"w-full min-w-0 max-w-full inline-flex items-center gap-1.5 relative whitespace-nowrap px-1.5 py-1 text-xs",
-						"bg-transparent border border-[rgba(255,255,255,0.08)] rounded-md text-vscode-foreground w-auto",
+						"bg-transparent border border-[rgba(255,255,255,0.08)] rounded-xs text-vscode-foreground w-auto",
 						"transition-all duration-150 focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder focus-visible:ring-inset",
 						disabled
 							? "opacity-50 cursor-not-allowed"
@@ -212,7 +212,7 @@ export const SelectDropdown = React.memo(
 						align={align}
 						sideOffset={sideOffset}
 						container={portalContainer}
-						className={cn("p-0 overflow-hidden", contentClassName)}>
+						className={cn("p-0 overflow-hidden rounded-xs", contentClassName)}>
 						<div className="flex flex-col w-full">
 							{/* Search input */}
 							{!disableSearch && (
@@ -223,7 +223,7 @@ export const SelectDropdown = React.memo(
 										value={searchValue}
 										onChange={(e) => setSearchValue(e.target.value)}
 										placeholder={t("common:ui.search_placeholder")}
-										className="w-full h-8 px-2 py-1 text-xs bg-vscode-input-background text-vscode-input-foreground border border-vscode-input-border rounded focus:outline-0"
+										className="w-full h-8 px-2 py-1 text-xs bg-vscode-input-background text-vscode-input-foreground border border-vscode-input-border rounded-xs focus:outline-0"
 									/>
 									{searchValue.length > 0 && (
 										<div className="absolute right-4 top-0 bottom-0 flex items-center justify-center">

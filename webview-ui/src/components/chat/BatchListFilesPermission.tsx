@@ -20,7 +20,7 @@ export const BatchListFilesPermission = memo(({ dirs = [], ts }: BatchListFilesP
 
 	return (
 		<div className="pt-[5px]">
-			<div className="flex flex-col gap-0 border border-border rounded-md p-1">
+			<div className="flex flex-col gap-0 border border-border rounded-xs p-1">
 				{dirs.map((dir, index) => {
 					return (
 						<div key={`${dir.path}-${index}-${ts}`} className="flex items-center gap-2">

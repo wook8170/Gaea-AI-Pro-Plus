@@ -31,7 +31,7 @@ console.log("Dynamically loaded translations:", Object.keys(translations))
 // Initialize i18next for React
 // This will be initialized with the VSCode language in TranslationProvider
 i18next.use(initReactI18next).init({
-	lng: "en", // Default language (will be overridden)
+	lng: "ko", // 기본 언어를 한국어로 설정 (Gaea AI Pro+ 기본값)
 	fallbackLng: "en",
 	debug: false,
 	interpolation: {

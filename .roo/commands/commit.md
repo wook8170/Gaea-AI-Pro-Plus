@@ -1,80 +1,80 @@
 ---
-description: "Commit and push changes with a descriptive message"
-argument-hint: "[optional-context]"
+description: "설명적인 메시지와 함께 변경 사항 커밋 및 푸시"
+argument-hint: "[선택적-문맥]"
 mode: code
 ---
 
-1. Analyze the current changes to understand what needs to be committed:
+1. 커밋해야 할 내용을 이해하기 위해 현재 변경 사항을 분석합니다:
 
     ```bash
-    # Check for staged and unstaged changes
+    # 스테이징된 변경 사항과 그렇지 않은 변경 사항 확인
     git status --short
 
-    # View the diff of all changes (staged and unstaged)
+    # 모든 변경 사항의 diff 확인 (스테이징 포함)
     git diff HEAD
     ```
 
-2. Based on the diff output, formulate a commit message following conventional commit format:
+2. diff 출력을 바탕으로 컨벤셔널 커밋(Conventional Commit) 형식을 따라 한글 커밋 메시지를 작성합니다:
 
-    - **feat**: New feature or functionality
-    - **fix**: Bug fix
-    - **refactor**: Code restructuring without behavior change
-    - **docs**: Documentation changes
-    - **test**: Adding or updating tests
-    - **chore**: Maintenance tasks, dependencies, configs
-    - **style**: Formatting, whitespace, no logic changes
+    - **feat**: 새로운 기능 또는 동작 추가
+    - **fix**: 버그 수정
+    - **refactor**: 동작 변경 없는 코드 구조 재조정
+    - **docs**: 문서 변경
+    - **test**: 테스트 추가 또는 업데이트
+    - **chore**: 유지보수 작업, 의존성, 설정 변경
+    - **style**: 포맷팅, 공백 등 로직 변경 없는 스타일 수정
 
-    Format: `type(scope): brief description`
+    형식: `유형(범위): 간결한 설명`
 
-    Examples:
+    예시:
 
-    - `feat(api): add user authentication endpoint`
-    - `fix(ui): resolve button alignment on mobile`
-    - `refactor(core): simplify error handling logic`
-    - `docs(readme): update installation instructions`
+    - `feat(api): 사용자 인증 엔드포인트 추가`
+    - `fix(ui): 모바일에서 버튼 정렬 문제 해결`
+    - `refactor(core): 에러 처리 로직 단순화`
+    - `docs(readme): 설치 지침 업데이트`
 
-3. Stage all unstaged changes:
+3. 모든 변경 사항을 스테이징합니다:
 
     ```bash
     git add -A
     ```
 
-4. Commit with the generated message:
+4. 생성된 메시지로 커밋을 수행합니다:
 
     ```bash
-    git commit -m "type(scope): brief description"
+    git commit -m "유형(범위): 간결한 설명"
     ```
 
-    **If pre-commit hooks fail:**
+    **pre-commit 훅이 실패할 경우:**
 
-    - Review the error output (linter errors, type checking errors, etc.)
-    - Fix the identified issues in the affected files
-    - Re-stage the fixes: `git add -A`
-    - Retry the commit: `git commit -m "type(scope): brief description"`
+    - 에러 출력(린터 에러, 타입 체크 에러 등)을 검토합니다.
+    - 해당 파일의 식별된 문제를 수정합니다.
+    - 수정한 내용을 다시 스테이징합니다: `git add -A`
+    - 커밋을 다시 시도합니다: `git commit -m "유형(범위): 간결한 설명"`
 
-5. Push to the remote repository:
+5. 원격 저장소에 푸시합니다:
 
     ```bash
     git push
     ```
 
-    **If pre-push hooks fail:**
+    **pre-push 훅이 실패할 경우:**
 
-    - Review the error output (test failures, linter errors, etc.)
-    - Fix the identified issues in the affected files
-    - Stage and commit the fixes using steps 3-4
-    - Retry the push: `git push`
+    - 에러 출력(테스트 실패, 린터 에러 등)을 검토합니다.
+    - 해당 파일의 식별된 문제를 수정합니다.
+    - 3-4단계를 사용하여 수정 사항을 스테이징하고 커밋합니다.
+    - 푸시를 다시 시도합니다: `git push`
 
-**Tips for good commit messages:**
+**좋은 커밋 메시지를 위한 팁:**
 
-- Keep the first line under 72 characters
-- Use imperative mood ("add", "fix", "update", not "added", "fixes", "updated")
-- Be specific but concise
-- If multiple unrelated changes exist, consider splitting into separate commits
+- 첫 줄은 72자 이내로 유지하세요.
+- 명령형 어조를 사용하세요 ("추가", "수정", "업데이트")
+- 구체적이면서도 간결하게 작성하세요.
+- 관련 없는 변경 사항이 섞여 있다면 별도의 커밋으로 나누는 것을 고려하세요.
 
-**Common hook failures and fixes:**
+**일반적인 훅 실패 및 해결 방법:**
 
-- **Linter errors**: Run the project's linter (e.g., `npm run lint` or `pnpm lint`) to see all issues, then fix them
-- **Type checking errors**: Run type checker (e.g., `npx tsc --noEmit`) to identify type issues
-- **Test failures**: Run tests (e.g., `npm test` or `pnpm test`) to identify failing tests and fix them
-- **Format issues**: Run formatter (e.g., `npm run format` or `pnpm format`) to auto-fix formatting
+- **린터 에러**: 프로젝트의 린터(예: `npm run lint` 또는 `pnpm lint`)를 실행하여 문제를 확인하고 수정하세요.
+- **타입 체크 에러**: 타입 체크(예: `npx tsc --noEmit`)를 실행하여 타입 문제를 식별하세요.
+- **테스트 실패**: 테스트(예: `npm test` 또는 `pnpm test`)를 실행하여 실패하는 테스트를 확인하고 수정하세요.
+- **포맷 문제**: 포맷터(예: `npm run format` 또는 `pnpm format`)를 실행하여 포맷을 자동 수정하세요.

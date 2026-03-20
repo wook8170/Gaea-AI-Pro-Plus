@@ -112,7 +112,7 @@ export const AutoApproveSettings = ({
 					<SearchableSetting
 						settingId="auto-approve-enabled"
 						section="autoApprove"
-						label={t("settings:autoApprove.enabled")}>
+						label={t("settings:autoApprove.enabled", { defaultValue: "자동 승인 활성화됨" })}>
 						<VSCodeCheckbox
 							checked={effectiveAutoApprovalEnabled}
 							aria-label={t("settings:autoApprove.toggleAriaLabel")}
@@ -121,7 +121,9 @@ export const AutoApproveSettings = ({
 								setAutoApprovalEnabled(newValue)
 								vscode.postMessage({ type: "autoApprovalEnabled", bool: newValue })
 							}}>
-							<span className="font-medium">{t("settings:autoApprove.enabled")}</span>
+							<span className="font-medium">
+								{t("settings:autoApprove.enabled", { defaultValue: "자동 승인 활성화됨" })}
+							</span>
 						</VSCodeCheckbox>
 						<div className="text-vscode-descriptionForeground text-sm mt-1">
 							<p>{t("settings:autoApprove.description")}</p>

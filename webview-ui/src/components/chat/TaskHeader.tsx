@@ -158,7 +158,7 @@ const TaskHeader = ({
 					"px-3 pt-2.5 pb-2 flex flex-col gap-1.5 relative z-1 cursor-pointer",
 					"bg-vscode-input-background hover:bg-vscode-input-background/90",
 					"text-vscode-foreground/80 hover:text-vscode-foreground",
-					"shadow-lg shadow-vscode-sideBar-background/50 rounded-xl",
+					"shadow-lg shadow-vscode-sideBar-background/50 rounded-xs",
 					hasTodos && "border-b-0",
 				)}
 				onClick={(e) => {
@@ -202,7 +202,7 @@ const TaskHeader = ({
 							<StandardTooltip content={isTaskExpanded ? t("chat:task.collapse") : t("chat:task.expand")}>
 								<button
 									onClick={() => setIsTaskExpanded(!isTaskExpanded)}
-									className="shrink-0 min-h-[20px] min-w-[20px] p-[2px] cursor-pointer opacity-85 hover:opacity-100 bg-transparent border-none rounded-md">
+									className="shrink-0 min-h-[20px] min-w-[20px] p-[2px] cursor-pointer opacity-85 hover:opacity-100 bg-transparent border-none rounded-xs">
 									{isTaskExpanded ? (
 										<ChevronUp size={16} />
 									) : (

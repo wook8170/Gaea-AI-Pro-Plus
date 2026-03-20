@@ -19,18 +19,21 @@ export const TranslationProvider: React.FC<{ children: ReactNode }> = ({ childre
 	// Get the extension state directly - it already contains all state properties
 	const extensionState = useExtensionState()
 
-	// Load translations once when the component mounts
-	useEffect(() => {
-		try {
-			loadTranslations()
-		} catch (error) {
-			console.error("Failed to load translations:", error)
-		}
+	const normalizeLanguage = useCallback((language?: string) => {
+		const raw = (language || "ko").toLowerCase().trim().replace(/_/g, "-") // 기본값을 ko로 설정
+		const base = raw.split("-")[0]
+
+		return base === "kr" ? "ko" : base
 	}, [])
 
 	useEffect(() => {
-		i18n.changeLanguage(extensionState.language)
-	}, [i18n, extensionState.language])
+		try {
+			loadTranslations()
+			i18n.changeLanguage(normalizeLanguage(extensionState.language))
+		} catch (error) {
+			console.error("Failed to load translations:", error)
+		}
+	}, [i18n, extensionState.language, normalizeLanguage])
 
 	// Memoize the translation function to prevent unnecessary re-renders
 	const translate = useCallback(

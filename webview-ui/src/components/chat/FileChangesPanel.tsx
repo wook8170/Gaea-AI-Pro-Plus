@@ -105,7 +105,7 @@ const FileChangesPanel = memo(({ clineMessages, className }: FileChangesPanelPro
 		<Collapsible open={panelExpanded} onOpenChange={setPanelExpanded} className={cn("px-3", className)}>
 			<CollapsibleTrigger
 				className={cn(
-					"flex items-center gap-2 w-full py-2 rounded-md text-left text-vscode-foreground",
+					"flex items-center gap-2 w-full py-2 rounded-xs text-left text-vscode-foreground",
 					"hover:bg-vscode-list-hoverBackground",
 				)}>
 				{panelExpanded ? (
@@ -150,7 +150,7 @@ const FileChangesPanel = memo(({ clineMessages, className }: FileChangesPanelPro
 						)
 						const isExpanded = expandedPaths.has(path)
 						return (
-							<div key={path} className="rounded border border-vscode-panel-border overflow-hidden">
+							<div key={path} className="rounded-xs border border-vscode-panel-border overflow-hidden">
 								<CodeAccordion
 									path={path}
 									code={displayDiff}

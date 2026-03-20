@@ -352,7 +352,7 @@ export const MarketplaceInstallModal: React.FC<MarketplaceInstallModalProps> = (
 						)}
 						{/* Validation Error */}
 						{validationError && (
-							<div className="text-sm text-red-500 bg-red-500/10 border border-red-500/20 rounded p-2">
+							<div className="text-sm text-red-500 bg-red-500/10 border border-red-500/20 rounded-xs p-2">
 								{validationError}
 							</div>
 						)}

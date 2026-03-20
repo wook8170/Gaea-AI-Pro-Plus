@@ -1,45 +1,85 @@
 ---
-description: "Create a new release of the Roo Code extension"
-argument-hint: patch | minor | major
+description: "Gaea AI Pro+ 확장 프로그램의 새로운 릴리스 생성"
+argument-hint: "[버전-설명]"
 mode: code
 ---
 
-1. Identify the SHA corresponding to the most recent release using GitHub CLI: `gh release view --json tagName,targetCommitish,publishedAt`
-2. Analyze changes since the last release using: `gh pr list --state merged --base main --json number,title,author,url,mergedAt,closingIssuesReferences --limit 1000 -q '[.[] | select(.mergedAt > "TIMESTAMP") | {number, title, author: .author.login, url, mergedAt, issues: .closingIssuesReferences}] | sort_by(.number)'`
-3. For each PR with linked issues, fetch the issue details to get the issue reporter: `gh issue view ISSUE_NUMBER --json number,author -q '{number, reporter: .author.login}'`
-4. Summarize the changes. If the user did not specify, ask them whether this should be a major, minor, or patch release.
-5. Create a changeset in .changeset/v[version].md instead of directly modifying package.json. The format is:
+1. 지난 릴리스 이후의 변경 사항을 식별합니다:
 
-```
----
-"roo-cline": patch|minor|major
----
-[list of changes]
-```
+    - 마지막 릴리스 태그 확인: `gh release list --limit 10 | grep -v "cli-v"`
+    - 마지막 릴리스 이후의 변경 로그 확인: `git log v<last-version>..HEAD --oneline`
 
-- Always include contributor attribution and the PR number: use "(PR #<prNumber> by @username)".
-- For PRs that close issues, include both the issue number and the PR number and authors: "- Fix: Description (#123 by @reporter, PR #456 by @contributor)"
-- For PRs without linked issues, include the PR number and author: "- Add support for feature (PR #456 by @contributor)"
-- Provide brief descriptions of each item to explain the change
-- Order the list from most important to least important
-- Example formats:
-    - With issue: "- Fix: Resolve memory leak in extension (#456 by @issueReporter, PR #789 by @prAuthor)"
-    - Without issue: "- Add support for Gemini 2.5 Pro caching (PR #789 by @contributor)"
-- CRITICAL: Include EVERY SINGLE PR in the changeset - don't assume you know which ones are important. Count the total PRs to verify completeness and cross-reference the list to ensure nothing is missed.
+2. 변경 사항을 검토하고 요약하여 적절한 변경 로그(Changelog) 항목을 결정합니다. 유형별로 그룹화하세요:
 
-6. If the generate_image tool is available, create a release image at `releases/[version]-release.png`
-    - The image should feature a realistic-looking kangaroo doing something human-like that relates to the main highlight of the release
-    - Pass `releases/template.png` as the reference image for aspect ratio and kangaroo style
-    - Add the generated image to .changeset/v[version].md before the list of changes with format: `![X.Y.Z Release - Description](/releases/X.Y.Z-release.png)`
-7. If a major or minor release:
-    - Ask the user what the three most important areas to highlight are in the release
-    - Update the English version relevant announcement files and documentation (webview-ui/src/components/chat/Announcement.tsx, README.md, and the `latestAnnouncementId` in src/core/webview/ClineProvider.ts)
-    - Ask the user to confirm that the English version looks good to them before proceeding
-    - Use the new_task tool to create a subtask in `translate` mode with detailed instructions of which content needs to be translated into all supported languages (The READMEs as well as the translation strings)
-8. Create a new branch for the release preparation: `git checkout -b release/v[version]`
-9. Commit and push the changeset file and any documentation updates to the repository: `git add . && git commit -m "chore: add changeset for v[version]" && git push origin release/v[version]`
-10. Create a pull request for the release: `gh pr create --title "Release v[version]" --body "Release preparation for v[version]. This PR includes the changeset and any necessary documentation updates." --base main --head release/v[version]`
-11. The GitHub Actions workflow will automatically:
-    - Create a version bump PR when changesets are merged to main
-    - Update the CHANGELOG.md with proper formatting
-    - Publish the release when the version bump PR is merged
+    - **Added**: 새로운 기능
+    - **Changed**: 기존 기능의 변경
+    - **Fixed**: 버그 수정
+    - **Removed**: 제거된 기능
+    - **Tests**: 새로운 또는 업데이트된 테스트
+
+3. `package.json`의 버전을 올립니다:
+
+    - 버그 수정 및 미세한 변경의 경우 패치 버전 증분 (예: 0.1.0 → 0.1.1)
+    - 새로운 기능의 경우 마이너 버전 증분 (예: 0.1.0 → 0.2.0)
+    - 중대한 변경(Breaking Changes)의 경우 메이저 버전 증분 (예: 0.1.0 → 1.0.0)
+
+4. `CHANGELOG.md`에 새로운 항목을 업데이트합니다:
+
+    - 헤더 아래 상단에 다음 형식으로 새 섹션을 추가합니다:
+
+    ```markdown
+    ## [X.Y.Z] - YYYY-MM-DD
+
+    ### Added
+
+    - 새로운 기능에 대한 설명
+
+    ### Changed
+
+    - 변경 사항에 대한 설명
+
+    ### Fixed
+
+    - 버그 수정에 대한 설명
+    ```
+
+    - 날짜는 YYYY-MM-DD 형식을 사용합니다.
+    - 도움이 될 경우 관련 소스 파일에 대한 링크를 포함합니다.
+    - 사용자 관점에서 변경 사항을 설명합니다.
+
+5. 릴리스 브랜치를 생성하고 변경 사항을 커밋합니다:
+
+    ```bash
+    # main 브랜치가 최신 상태인지 확인
+    git checkout main
+    git pull origin main
+
+    # 릴리스를 위한 새 브랜치 생성
+    git checkout -b release-v<version>
+
+    # 버전 업 및 변경 로그 업데이트 커밋
+    git add package.json CHANGELOG.md
+    git commit -m "chore: prepare release v<version>"
+
+    # 브랜치를 원격 저장소에 푸시
+    git push -u origin release-v<version>
+    ```
+
+6. 릴리스를 위한 풀 리퀘스트(PR)를 생성합니다:
+
+    ```bash
+    gh pr create --title "chore: prepare release v<version>" \
+        --body "## Gaea AI Pro+ Release v<version>
+
+    이 PR은 Gaea AI Pro+ 확장 프로그램 릴리스 v<version>을 준비합니다.
+
+    ### 변경 사항
+    - package.json 버전 업데이트
+    - CHANGELOG 업데이트
+
+    ### 체크리스트
+    - [ ] 버전 번호가 정확함
+    - [ ] 변경 로그 항목이 완전하고 정확함
+    - [ ] 모든 CI 체크 통과" \
+        --base main
+    ```

@@ -620,7 +620,7 @@ const ModesView = () => {
 									<div
 										onClick={(e) => e.stopPropagation()}
 										onMouseDown={(e) => e.stopPropagation()}
-										className="absolute top-full right-0 w-[200px] mt-1 bg-vscode-editor-background border border-vscode-input-border rounded shadow-md z-[1000]">
+										className="absolute top-full right-0 w-[200px] mt-1 bg-vscode-editor-background border border-vscode-input-border rounded-xs shadow-md z-[1000]">
 										<div
 											className="p-2 cursor-pointer text-vscode-foreground text-sm"
 											onMouseDown={(e) => {
@@ -749,8 +749,8 @@ const ModesView = () => {
 											<ChevronDown className="opacity-50" />
 										</Button>
 									</PopoverTrigger>
-									<PopoverContent className="p-0 overflow-hidden rounded-md w-[var(--radix-popover-trigger-width)]">
-										<Command className="rounded-md overflow-hidden">
+									<PopoverContent className="p-0 overflow-hidden rounded-xs w-[var(--radix-popover-trigger-width)]">
+										<Command className="rounded-xs overflow-hidden">
 											<div className="relative">
 												<CommandInput
 													ref={searchInputRef}
@@ -769,7 +769,7 @@ const ModesView = () => {
 													</div>
 												)}
 											</div>
-											<CommandList className="rounded-b-md">
+											<CommandList className="rounded-b-xs">
 												<CommandEmpty>
 													{searchValue && (
 														<div className="py-2 px-1 text-sm">

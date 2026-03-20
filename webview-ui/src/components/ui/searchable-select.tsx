@@ -154,8 +154,8 @@ export function SearchableSelect({
 					<ChevronDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 				</Button>
 			</PopoverTrigger>
-			<PopoverContent className="p-0 overflow-hidden rounded-md w-[var(--radix-popover-trigger-width)]">
-				<Command shouldFilter={false} className="rounded-md overflow-hidden">
+			<PopoverContent className="p-0 overflow-hidden rounded-xs w-[var(--radix-popover-trigger-width)]">
+				<Command shouldFilter={false} className="rounded-xs overflow-hidden">
 					<div className="relative">
 						<CommandInput
 							ref={searchInputRef}
@@ -173,7 +173,7 @@ export function SearchableSelect({
 							</div>
 						)}
 					</div>
-					<CommandList className="rounded-b-md">
+					<CommandList className="rounded-b-xs">
 						<CommandEmpty>
 							{searchValue && <div className="py-2 px-1 text-sm">{emptyMessage}</div>}
 						</CommandEmpty>

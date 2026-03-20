@@ -67,7 +67,7 @@ export const CloudAccountSwitcher = () => {
 				<img
 					src={currentOrg.organization.image_url}
 					alt={currentOrg.organization.name}
-					className="w-5 h-5 rounded object-cover"
+					className="w-5 h-5 rounded-xs object-cover"
 				/>
 			)
 		} else if (selectedOrgId) {
@@ -101,7 +101,7 @@ export const CloudAccountSwitcher = () => {
 						"h-4.5 w-4.5 p-0 gap-0",
 						"bg-transparent opacity-90 hover:opacity-50",
 						"flex items-center justify-center",
-						"rounded-lg overflow-clip",
+						"rounded-xs overflow-clip",
 						"border border-vscode-dropdown-border",
 						"[&>svg]:hidden", // Hide the default chevron/caret
 						isLoading && "opacity-50",

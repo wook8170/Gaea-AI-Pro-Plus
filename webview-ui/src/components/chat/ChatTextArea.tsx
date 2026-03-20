@@ -1110,7 +1110,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 									"will-change-background-color",
 									"min-h-[94px]",
 									"box-border",
-									"rounded",
+									"rounded-xs",
 									"resize-none",
 									"overflow-x-hidden",
 									"overflow-y-auto",
@@ -1132,7 +1132,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 										className={cn(
 											"relative inline-flex items-center justify-center",
 											"bg-transparent border-none p-1.5",
-											"rounded-md min-w-[28px] min-h-[28px]",
+											"rounded-xs min-w-[28px] min-h-[28px]",
 											"text-vscode-descriptionForeground hover:text-vscode-foreground",
 											"transition-all duration-1000",
 											"cursor-pointer",
@@ -1158,7 +1158,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 											className={cn(
 												"relative inline-flex items-center justify-center",
 												"bg-transparent border-none p-1.5",
-												"rounded-md min-w-[28px] min-h-[28px]",
+												"rounded-xs min-w-[28px] min-h-[28px]",
 												"opacity-60 hover:opacity-100 text-vscode-descriptionForeground hover:text-vscode-foreground",
 												"transition-all duration-150",
 												"hover:bg-[rgba(255,255,255,0.03)] hover:border-[rgba(255,255,255,0.15)]",
@@ -1178,7 +1178,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 											className={cn(
 												"relative inline-flex items-center justify-center",
 												"bg-transparent border-none p-1.5",
-												"rounded-md min-w-[28px] min-h-[28px]",
+												"rounded-xs min-w-[28px] min-h-[28px]",
 												"text-vscode-descriptionForeground hover:text-vscode-foreground",
 												"transition-all duration-1000",
 												"cursor-pointer",
@@ -1206,7 +1206,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 											className={cn(
 												"relative inline-flex items-center justify-center",
 												"bg-transparent border-none p-1.5",
-												"rounded-md min-w-[28px] min-h-[28px]",
+												"rounded-xs min-w-[28px] min-h-[28px]",
 												"text-vscode-descriptionForeground hover:text-vscode-foreground",
 												"transition-all duration-200",
 												"opacity-100 hover:opacity-100 pointer-events-auto",

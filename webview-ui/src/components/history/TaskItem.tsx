@@ -49,7 +49,7 @@ const TaskItem = ({
 			className={cn(
 				"cursor-pointer group relative overflow-hidden",
 				"text-vscode-foreground/80 hover:text-vscode-foreground transition-colors",
-				hasSubtasks ? "rounded-t-xl" : "rounded-xl",
+				hasSubtasks ? "rounded-t-xs" : "rounded-xs",
 				className,
 			)}
 			onClick={handleClick}>

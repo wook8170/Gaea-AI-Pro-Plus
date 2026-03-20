@@ -221,8 +221,8 @@ export const ModelPicker = ({
 							<ChevronsUpDown className="opacity-50" />
 						</Button>
 					</PopoverTrigger>
-					<PopoverContent className="p-0 overflow-hidden rounded-md w-[var(--radix-popover-trigger-width)]">
-						<Command className="rounded-md overflow-hidden">
+					<PopoverContent className="p-0 overflow-hidden rounded-xs w-[var(--radix-popover-trigger-width)]">
+						<Command className="rounded-xs overflow-hidden">
 							<div className="relative">
 								<CommandInput
 									ref={searchInputRef}
@@ -241,7 +241,7 @@ export const ModelPicker = ({
 									</div>
 								)}
 							</div>
-							<CommandList className="rounded-b-md">
+							<CommandList className="rounded-b-xs">
 								<CommandEmpty>
 									{searchValue && (
 										<div className="py-2 px-1 text-sm">

@@ -168,7 +168,7 @@ const DiffView = memo(({ source, filePath }: DiffViewProps) => {
 	}
 
 	return (
-		<div className="diff-view bg-[var(--vscode-editor-background)] rounded-md overflow-hidden text-[0.95em]">
+		<div className="diff-view bg-[var(--vscode-editor-background)] rounded-xs overflow-hidden text-[0.95em]">
 			<div className="overflow-x-hidden">
 				<table className="w-full border-collapse table-auto">
 					<tbody>

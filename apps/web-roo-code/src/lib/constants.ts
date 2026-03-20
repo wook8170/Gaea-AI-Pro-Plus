@@ -1,7 +1,7 @@
 export const EXTERNAL_LINKS = {
 	GITHUB: "https://github.com/RooCodeInc/Roo-Code",
 	GITHUB_DISCUSSIONS: "https://github.com/RooCodeInc/Roo-Code/discussions",
-	DISCORD: "https://discord.gg/roocode",
+	DISCORD: "https://discord.gg/rgaea-ai-pro-plus",
 	REDDIT: "https://reddit.com/r/RooCode",
 	X: "https://x.com/roocode",
 	LINKEDIN: "https://www.linkedin.com/company/roo-code",
@@ -25,11 +25,11 @@ export const EXTERNAL_LINKS = {
 	OFFICE_HOURS_PODCAST: "https://www.youtube.com/@RooCodeYT/podcasts",
 	FAQ: "https://roocode.com/#faq",
 	TESTIMONIALS: "https://roocode.com/#testimonials",
-	CLOUD_APP_LOGIN: "https://app.roocode.com/sign-in",
-	CLOUD_APP_SIGNUP: "https://app.roocode.com/sign-up",
-	CLOUD_APP_SIGNUP_HOME: "https://app.roocode.com/sign-up?redirect_url=/cloud-agents/setup",
-	CLOUD_APP_SIGNUP_PRO: "https://app.roocode.com/sign-up?redirect_url=/cloud-agents/setup",
-	CLOUD_APP_TEAM_TRIAL: "https://app.roocode.com/checkout/team",
+	CLOUD_APP_LOGIN: "https://app.gaea-ai-pro-plus.com/sign-in",
+	CLOUD_APP_SIGNUP: "https://app.gaea-ai-pro-plus.com/sign-up",
+	CLOUD_APP_SIGNUP_HOME: "https://app.gaea-ai-pro-plus.com/sign-up?redirect_url=/cloud-agents/setup",
+	CLOUD_APP_SIGNUP_PRO: "https://app.gaea-ai-pro-plus.com/sign-up?redirect_url=/cloud-agents/setup",
+	CLOUD_APP_TEAM_TRIAL: "https://app.gaea-ai-pro-plus.com/checkout/team",
 	SUPPORT: "mailto:support@roocode.com",
 }
 

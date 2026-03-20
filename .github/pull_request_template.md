@@ -17,7 +17,7 @@ Closes: # <!-- Replace with the issue number, e.g., Closes: #123 -->
 <!--
 If you used Roo Code to help create this PR, you can share public task links here.
 This helps reviewers understand your development process and provides additional context.
-Example: https://app.roocode.com/share/task-id
+Example: https://app.gaea-ai-pro-plus.com/share/task-id
 -->
 
 ### Description

@@ -1,104 +1,104 @@
 ---
 name: evals-context
-description: Provides context about the Roo Code evals system structure in this monorepo. Use when tasks mention "evals", "evaluation", "eval runs", "eval exercises", or working with the evals infrastructure. Helps distinguish between the evals execution system (packages/evals, apps/web-evals) and the public website evals display page (apps/web-roo-code/src/app/evals).
+description: 이 모노레포의 Gaea AI Pro+ 평가(evals) 시스템 구조에 대한 컨텍스트를 제공합니다. "evals", "evaluation", "eval runs", "eval exercises" 또는 evals 인프라 작업과 관련된 작업이 포함될 때 사용하세요. 평가 실행 시스템(packages/evals, apps/web-evals)과 공개 웹사이트 평가 결과 표시 페이지(apps/web-gaea-ai-pro-plus/src/app/evals)를 구분하는 데 도움이 됩니다.
 ---
 
-# Evals Codebase Context
+# Evaluations 코드베이스 컨텍스트
 
-## When to Use This Skill
+## 이 스킬을 사용하는 경우
 
-Use this skill when the task involves:
+다음 작업이 포함될 때 이 스킬을 사용하세요:
 
-- Modifying or debugging the evals execution infrastructure
-- Adding new eval exercises or languages
-- Working with the evals web interface (apps/web-evals)
-- Modifying the public evals display page on roocode.com
-- Understanding where evals code lives in this monorepo
+- 평가 실행 인프라 수정 또는 디버깅
+- 새로운 평가 예제 또는 언어 추가
+- 평가 관리 UI(apps/web-evals) 작업
+- gaeaaiproplus.com의 공개 평가 결과 표시 페이지 수정
+- 이 모노레포에서 평가 관련 코드가 위치한 곳 이해
 
-## When NOT to Use This Skill
+## 이 스킬을 사용하지 않는 경우
 
-Do NOT use this skill when:
+다음 경우에는 이 스킬을 사용하지 마세요:
 
-- Working on unrelated parts of the codebase (extension, webview-ui, etc.)
-- The task is purely about the VS Code extension's core functionality
-- Working on the main website pages that don't involve evals
+- 코드베이스의 다른 부분(extension, webview-ui 등) 작업 시
+- VS Code 확장 프로그램의 핵심 기능과 관련된 작업인 경우
+- 평가와 무관한 메인 웹사이트 페이지 작업 시
 
-## Key Disambiguation: Two "Evals" Locations
+## 핵심 구분: 두 가지 "Evals" 위치
 
-This monorepo has **two distinct evals-related locations** that can cause confusion:
+이 모노레포에는 혼동을 줄 수 있는 **두 가지 별개의 평가 관련 위치**가 있습니다:
 
-| Component                   | Path                                                           | Purpose                                                        |
-| --------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| **Evals Execution System**  | `packages/evals/`                                              | Core eval infrastructure: CLI, DB schema, Docker configs       |
-| **Evals Management UI**     | `apps/web-evals/`                                              | Next.js app for creating/monitoring eval runs (localhost:3446) |
-| **Website Evals Page**      | `apps/web-roo-code/src/app/evals/`                             | Public roocode.com page displaying eval results                |
-| **External Exercises Repo** | [Roo-Code-Evals](https://github.com/RooCodeInc/Roo-Code-Evals) | Actual coding exercises (NOT in this monorepo)                 |
+| 컴포넌트                    | 경로                                                                                 | 목적                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| **Evals Execution System**  | `packages/evals/`                                                                    | 핵심 평가 인프라: CLI, DB 스키마, Docker 설정                 |
+| **Evals Management UI**     | `apps/web-evals/`                                                                    | 평가 실행을 생성하고 모니터링하는 Next.js 앱 (localhost:3446) |
+| **Website Evals Page**      | `apps/web-gaea-ai-pro-plus/src/app/evals/`                                           | 평가 결과를 표시하는 공개 웹사이트 페이지                     |
+| **External Exercises Repo** | [Gaea-AI-Pro-Plus-Evals](https://github.com/GaeaAIProPlusInc/Gaea-AI-Pro-Plus-Evals) | 실제 코딩 예제들 (이 모노레포에 포함되지 않음)                |
 
-## Directory Structure Reference
+## 디렉토리 구조 참조
 
-### `packages/evals/` - Core Evals Package
+### `packages/evals/` - 코어 평가 패키지
 
 ```
 packages/evals/
-├── ARCHITECTURE.md          # Detailed architecture documentation
-├── ADDING-EVALS.md          # Guide for adding new exercises/languages
-├── README.md                # Setup and running instructions
-├── docker-compose.yml       # Container orchestration
-├── Dockerfile.runner        # Runner container definition
-├── Dockerfile.web           # Web app container
-├── drizzle.config.ts        # Database ORM config
+├── ARCHITECTURE.md          # 상세 아키텍처 문서
+├── ADDING-EVALS.md          # 예제/언어 추가 가이드
+├── README.md                # 설정 및 실행 지침
+├── docker-compose.yml       # 컨테이너 오케스트레이션
+├── Dockerfile.runner        # 러너 컨테이너 정의
+├── Dockerfile.web           # 웹 앱 컨테이너
+├── drizzle.config.ts        # 데이터베이스 ORM 설정
 ├── src/
-│   ├── index.ts             # Package exports
-│   ├── cli/                 # CLI commands for running evals
-│   │   ├── runEvals.ts      # Orchestrates complete eval runs
-│   │   ├── runTask.ts       # Executes individual tasks in containers
-│   │   ├── runUnitTest.ts   # Validates task completion via tests
-│   │   └── redis.ts         # Redis pub/sub integration
+│   ├── index.ts             # 패키지 내보내기
+│   ├── cli/                 # 평가 실행을 위한 CLI 명령어
+│   │   ├── runEvals.ts      # 전체 평가 실행 오케스트레이션
+│   │   ├── runTask.ts       # 컨테이너에서 개별 태스크 실행
+│   │   ├── runUnitTest.ts   # 테스트를 통한 태스크 완료 검증
+│   │   └── redis.ts         # Redis pub/sub 연동
 │   ├── db/
-│   │   ├── schema.ts        # Database schema (runs, tasks)
-│   │   ├── queries/         # Database query functions
-│   │   └── migrations/      # SQL migrations
+│   │   ├── schema.ts        # 데이터베이스 스키마 (runs, tasks)
+│   │   ├── queries/         # 데이터베이스 쿼리 함수
+│   │   └── migrations/      # SQL 마이그레이션
 │   └── exercises/
-│       └── index.ts         # Exercise loading utilities
+│       └── index.ts         # 예제 로딩 유틸리티
 └── scripts/
-    └── setup.sh             # Local macOS setup script
+    └── setup.sh             # 로컬 macOS 설정 스크립
 ```
 
-### `apps/web-evals/` - Evals Management Web App
+### `apps/web-evals/` - 평가 관리 웹 앱
 
 ```
 apps/web-evals/
 ├── src/
 │   ├── app/
-│   │   ├── page.tsx         # Home page (runs list)
+│   │   ├── page.tsx         # 홈 페이지 (실행 목록)
 │   │   ├── runs/
-│   │   │   ├── new/         # Create new eval run
-│   │   │   └── [id]/        # View specific run status
-│   │   └── api/runs/        # SSE streaming endpoint
-│   ├── actions/             # Server actions
-│   │   ├── runs.ts          # Run CRUD operations
-│   │   ├── tasks.ts         # Task queries
-│   │   ├── exercises.ts     # Exercise listing
-│   │   └── heartbeat.ts     # Controller health checks
-│   ├── hooks/               # React hooks (SSE, models, etc.)
-│   └── lib/                 # Utilities and schemas
+│   │   │   ├── new/         # 새로운 평가 실행 생성
+│   │   │   └── [id]/        # 특정 실행 상태 확인
+│   │   └── api/runs/        # SSE 스트리밍 엔드포인트
+│   ├── actions/             # 서버 액션
+│   │   ├── runs.ts          # 실행 관련 CRUD 작업
+│   │   ├── tasks.ts         # 태스크 쿼리
+│   │   ├── exercises.ts     # 예제 목록
+│   │   └── heartbeat.ts     # 컨트롤러 헬스 체크
+│   ├── hooks/               # React 훅 (SSE, 모델 등)
+│   └── lib/                 # 유틸리티 및 스키마
 ```
 
-### `apps/web-roo-code/src/app/evals/` - Public Website Evals Page
+### `apps/web-gaea-ai-pro-plus/src/app/evals/` - 공개 웹사이트 평가 페이지
 
 ```
-apps/web-roo-code/src/app/evals/
-├── page.tsx      # Fetches and displays public eval results
-├── evals.tsx     # Main evals display component
-├── plot.tsx      # Visualization component
-└── types.ts      # EvalRun type (extends packages/evals types)
+apps/web-gaea-ai-pro-plus/src/app/evals/
+├── page.tsx      # 공개 평가 결과를 가져와 표시
+├── evals.tsx     # 메인 평가 디스플레이 컴포넌트
+├── plot.tsx      # 시각화 컴포넌트
+└── types.ts      # EvalRun 타입 (packages/evals 타입 확장)
 ```
 
-This page **displays** eval results on the public roocode.com website. It imports types from `@roo-code/evals` but does NOT run evals.
+이 페이지는 공개 웹사이트에서 평가 결과를 **표시**합니다. `@gaea-ai-pro-plus/evals`에서 타입을 가져오지만 평가를 직접 실행하지는 않습니다.
 
-## Architecture Overview
+## 아키텍처 개요
 
-The evals system is a distributed evaluation platform that runs AI coding tasks in isolated VS Code environments:
+평가 시스템은 고립된 VS Code 환경에서 AI 코딩 태스크를 실행하는 분산 평가 플랫폼입니다:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -112,77 +112,77 @@ The evals system is a distributed evaluation platform that runs AI coding tasks 
 └─────────────────────────────────────────────────────────────┘
 ```
 
-**Key components:**
+**주요 컴포넌트:**
 
-- **Controller**: Orchestrates eval runs, spawns runners, manages task queue (p-queue)
-- **Runner**: Isolated Docker container with VS Code + Roo Code extension + language runtimes
-- **Redis**: Pub/sub for real-time events (NOT task queuing)
-- **PostgreSQL**: Stores runs, tasks, metrics
+- **Controller**: 평가 실행 오케스트레이션, 러너 생성, 태스크 큐 관리 (p-queue)
+- **Runner**: VS Code + Gaea AI Pro+ 확장 프로그램 + 언어 런타임이 설치된 고립된 Docker 컨테이너
+- **Redis**: 실시간 이벤트를 위한 pub/sub (태스크 큐용이 아님)
+- **PostgreSQL**: 실행(runs), 태스크(tasks), 메트릭 저장
 
-## Common Tasks Quick Reference
+## 일반적인 작업 퀵 레퍼런스
 
-### Adding a New Eval Exercise
+### 새로운 평가 예제 추가
 
-1. Add exercise to [Roo-Code-Evals](https://github.com/RooCodeInc/Roo-Code-Evals) repo (external)
-2. See [`packages/evals/ADDING-EVALS.md`](packages/evals/ADDING-EVALS.md) for structure
+1. [Gaea-AI-Pro-Plus-Evals](https://github.com/GaeaAIProPlusInc/Gaea-AI-Pro-Plus-Evals) 리포지토리에 예제 추가 (외부)
+2. 구조는 [`packages/evals/ADDING-EVALS.md`](packages/evals/ADDING-EVALS.md) 참조
 
-### Modifying Eval CLI Behavior
+### 평가 CLI 동작 수정
 
-Edit files in [`packages/evals/src/cli/`](packages/evals/src/cli/):
+[`packages/evals/src/cli/`](packages/evals/src/cli/)의 파일 수정:
 
-- [`runEvals.ts`](packages/evals/src/cli/runEvals.ts) - Run orchestration
-- [`runTask.ts`](packages/evals/src/cli/runTask.ts) - Task execution
-- [`runUnitTest.ts`](packages/evals/src/cli/runUnitTest.ts) - Test validation
+- [`runEvals.ts`](packages/evals/src/cli/runEvals.ts) - 실행 오케스트레이션
+- [`runTask.ts`](packages/evals/src/cli/runTask.ts) - 태스크 실행
+- [`runUnitTest.ts`](packages/evals/src/cli/runUnitTest.ts) - 테스트 검증
 
-### Modifying the Evals Web Interface
+### 평가 웹 인터페이스 수정
 
-Edit files in [`apps/web-evals/src/`](apps/web-evals/src/):
+[`apps/web-evals/src/`](apps/web-evals/src/)의 파일 수정:
 
-- [`app/runs/new/new-run.tsx`](apps/web-evals/src/app/runs/new/new-run.tsx) - New run form
-- [`actions/runs.ts`](apps/web-evals/src/actions/runs.ts) - Run server actions
+- [`app/runs/new/new-run.tsx`](apps/web-evals/src/app/runs/new/new-run.tsx) - 새로운 실행 폼
+- [`actions/runs.ts`](apps/web-evals/src/actions/runs.ts) - 실행 관련 서버 액션
 
-### Modifying the Public Evals Display Page
+### 공개 평가 결과 표시 페이지 수정
 
-Edit files in [`apps/web-roo-code/src/app/evals/`](apps/web-roo-code/src/app/evals/):
+[`apps/web-gaea-ai-pro-plus/src/app/evals/`](apps/web-gaea-ai-pro-plus/src/app/evals/)의 파일 수정:
 
-- [`evals.tsx`](apps/web-roo-code/src/app/evals/evals.tsx) - Display component
-- [`plot.tsx`](apps/web-roo-code/src/app/evals/plot.tsx) - Charts
+- [`evals.tsx`](apps/web-gaea-ai-pro-plus/src/app/evals/evals.tsx) - 디스플레이 컴포넌트
+- [`plot.tsx`](apps/web-gaea-ai-pro-plus/src/app/evals/plot.tsx) - 차트
 
-### Database Schema Changes
+### 데이터베이스 스키마 변경
 
-1. Edit [`packages/evals/src/db/schema.ts`](packages/evals/src/db/schema.ts)
-2. Generate migration: `cd packages/evals && pnpm drizzle-kit generate`
-3. Apply migration: `pnpm drizzle-kit migrate`
+1. [`packages/evals/src/db/schema.ts`](packages/evals/src/db/schema.ts) 수정
+2. 마이그레이션 생성: `cd packages/evals && pnpm drizzle-kit generate`
+3. 마이그레이션 적용: `pnpm drizzle-kit migrate`
 
-## Running Evals Locally
+## 로컬에서 평가 실행
 
 ```bash
-# From repo root
+# 리포지토리 루트에서
 pnpm evals
 
-# Opens web UI at http://localhost:3446
+# http://localhost:3446에서 웹 UI를 엽니다.
 ```
 
-**Ports (defaults):**
+**포트 (기본값):**
 
 - PostgreSQL: 5433
 - Redis: 6380
 - Web: 3446
 
-## Testing
+## 테스트
 
 ```bash
-# packages/evals tests
+# packages/evals 테스트
 cd packages/evals && npx vitest run
 
-# apps/web-evals tests
+# apps/web-evals 테스트
 cd apps/web-evals && npx vitest run
 ```
 
-## Key Types/Exports from `@roo-code/evals`
+## `@gaea-ai-pro-plus/evals`의 주요 타입/내보내기
 
-The package exports are defined in [`packages/evals/src/index.ts`](packages/evals/src/index.ts):
+패키지 내보내기는 [`packages/evals/src/index.ts`](packages/evals/src/index.ts)에 정의되어 있습니다:
 
-- Database queries: `getRuns`, `getTasks`, `getTaskMetrics`, etc.
-- Schema types: `Run`, `Task`, `TaskMetrics`
-- Used by both `apps/web-evals` and `apps/web-roo-code`
+- 데이터베이스 쿼리: `getRuns`, `getTasks`, `getTaskMetrics` 등
+- 스키마 타입: `Run`, `Task`, `TaskMetrics`
+- `apps/web-evals` 및 `apps/web-gaea-ai-pro-plus` 모두에서 사용됨
