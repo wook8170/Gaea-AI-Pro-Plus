@@ -164,7 +164,7 @@ export async function activate(context: vscode.ExtensionContext) {
 		context.globalState.update(migrationKey, true)
 	}
 
-	initializeI18n(savedLanguage)
+	initializeI18n(savedLanguage ?? "ko")
 
 	// Initialize terminal shell execution handlers.
 	TerminalRegistry.initialize()
