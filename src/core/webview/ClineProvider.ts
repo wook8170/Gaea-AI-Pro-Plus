@@ -1243,6 +1243,7 @@ export class ClineProvider
 			"vscode-material-icons",
 			"icons",
 		])
+		const iconsUri = getUri(webview, this.contextProxy.extensionUri, ["assets", "icons"])
 		const imagesUri = getUri(webview, this.contextProxy.extensionUri, ["assets", "images"])
 		const audioUri = getUri(webview, this.contextProxy.extensionUri, ["webview-ui", "audio"])
 
@@ -1279,6 +1280,7 @@ export class ClineProvider
 					<link rel="stylesheet" type="text/css" href="${stylesUri}">
 					<link href="${codiconsUri}" rel="stylesheet" />
 					<script nonce="${nonce}">
+						window.ICONS_BASE_URI = "${iconsUri}"
 						window.IMAGES_BASE_URI = "${imagesUri}"
 						window.AUDIO_BASE_URI = "${audioUri}"
 						window.MATERIAL_ICONS_BASE_URI = "${materialIconsUri}"
@@ -1324,6 +1326,7 @@ export class ClineProvider
 			"vscode-material-icons",
 			"icons",
 		])
+		const iconsUri = getUri(webview, this.contextProxy.extensionUri, ["assets", "icons"])
 		const imagesUri = getUri(webview, this.contextProxy.extensionUri, ["assets", "images"])
 		const audioUri = getUri(webview, this.contextProxy.extensionUri, ["webview-ui", "audio"])
 
@@ -1358,6 +1361,7 @@ export class ClineProvider
             <link rel="stylesheet" type="text/css" href="${stylesUri}">
 			<link href="${codiconsUri}" rel="stylesheet" />
 			<script nonce="${nonce}">
+				window.ICONS_BASE_URI = "${iconsUri}"
 				window.IMAGES_BASE_URI = "${imagesUri}"
 				window.AUDIO_BASE_URI = "${audioUri}"
 				window.MATERIAL_ICONS_BASE_URI = "${materialIconsUri}"

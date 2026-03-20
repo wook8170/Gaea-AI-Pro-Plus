@@ -2,8 +2,8 @@
 	"name": "roo-cline",
 	"displayName": "%extension.displayName%",
 	"description": "%extension.description%",
-	"publisher": "RooVeterinaryInc",
-	"version": "3.51.1",
+	"publisher": "wook8170",
+	"version": "3.51.2",
 	"icon": "assets/icons/icon.png",
 	"galleryBanner": {
 		"color": "#617A91",
@@ -14,13 +14,13 @@
 		"node": "20.19.2"
 	},
 	"author": {
-		"name": "Roo Code"
+		"name": "wook8170"
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/RooCodeInc/Roo-Code"
+		"url": "https://github.com/wook8170/gaea-ai-pro-plus"
 	},
-	"homepage": "https://roocode.com",
+	"homepage": "https://gaea-ai-pro-plus.co.kr",
 	"categories": [
 		"AI",
 		"Chat",
