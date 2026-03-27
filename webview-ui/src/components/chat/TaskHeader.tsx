@@ -95,6 +95,17 @@ const TaskHeader = ({
 	const textContainerRef = useRef<HTMLDivElement>(null)
 	const textRef = useRef<HTMLDivElement>(null)
 	const contextWindow = model?.contextWindow || 1
+	const shouldShowTokens =
+		(typeof tokensIn === "number" && tokensIn > 0) || (typeof tokensOut === "number" && tokensOut > 0)
+	const shouldShowCache =
+		(typeof cacheReads === "number" && cacheReads > 0) || (typeof cacheWrites === "number" && cacheWrites > 0)
+	const normalizedTotalCost = Number.isFinite(totalCost) ? totalCost : 0
+	const normalizedAggregatedCost =
+		typeof aggregatedCost === "number" && Number.isFinite(aggregatedCost) && aggregatedCost > 0
+			? aggregatedCost
+			: undefined
+	const displayCost = normalizedAggregatedCost ?? normalizedTotalCost
+	const shouldShowCost = displayCost > 0
 
 	// Calculate maxTokens (reserved for output) once for reuse in percentage and tooltip
 	const maxTokens = useMemo(
@@ -217,7 +228,7 @@ const TaskHeader = ({
 					<div
 						className="flex items-center justify-between text-sm text-muted-foreground/70"
 						onClick={(e) => e.stopPropagation()}>
-						<div className="flex items-center gap-2">
+						<div className="flex items-center gap-2 flex-wrap">
 							<StandardTooltip
 								content={(() => {
 									const availableSpace = contextWindow - (contextTokens || 0) - reservedForOutput
@@ -260,7 +271,7 @@ const TaskHeader = ({
 								})()}
 								side="top"
 								sideOffset={8}>
-								<span className="flex items-center gap-1.5">
+								<span className="flex items-center gap-1.5" data-testid="task-header-compact-context">
 									{(() => {
 										// Calculate percentage of available input space used
 										// Available input space = context window - reserved for output
@@ -278,7 +289,46 @@ const TaskHeader = ({
 									})()}
 								</span>
 							</StandardTooltip>
-							{!!totalCost && (
+							{shouldShowTokens && (
+								<>
+									<span>·</span>
+									<span className="tabular-nums" data-testid="task-header-compact-tokens">
+										{typeof tokensIn === "number" &&
+											tokensIn > 0 &&
+											`↑ ${formatLargeNumber(tokensIn)}`}
+										{typeof tokensIn === "number" &&
+											tokensIn > 0 &&
+											typeof tokensOut === "number" &&
+											tokensOut > 0 &&
+											" "}
+										{typeof tokensOut === "number" &&
+											tokensOut > 0 &&
+											`↓ ${formatLargeNumber(tokensOut)}`}
+									</span>
+								</>
+							)}
+							{shouldShowCache && (
+								<>
+									<span>·</span>
+									<span
+										className="tabular-nums flex items-center gap-1"
+										data-testid="task-header-compact-cache">
+										{typeof cacheWrites === "number" && cacheWrites > 0 && (
+											<>
+												<HardDriveDownload className="size-2.5" />
+												<span>{formatLargeNumber(cacheWrites)}</span>
+											</>
+										)}
+										{typeof cacheReads === "number" && cacheReads > 0 && (
+											<>
+												<HardDriveUpload className="size-2.5" />
+												<span>{formatLargeNumber(cacheReads)}</span>
+											</>
+										)}
+									</span>
+								</>
+							)}
+							{shouldShowCost && (
 								<>
 									<span>·</span>
 									<StandardTooltip
@@ -287,7 +337,7 @@ const TaskHeader = ({
 												<div>
 													<div>
 														{t("chat:costs.totalWithSubtasks", {
-															cost: (aggregatedCost ?? totalCost).toFixed(2),
+															cost: displayCost.toFixed(2),
 														})}
 													</div>
 													{costBreakdown && (
@@ -295,14 +345,14 @@ const TaskHeader = ({
 													)}
 												</div>
 											) : (
-												<div>{t("chat:costs.total", { cost: totalCost.toFixed(2) })}</div>
+												<div>{t("chat:costs.total", { cost: displayCost.toFixed(2) })}</div>
 											)
 										}
 										side="top"
 										sideOffset={8}>
 										<>
-											<span>
-												${(aggregatedCost ?? totalCost).toFixed(2)}
+											<span data-testid="task-header-compact-cost">
+												${displayCost.toFixed(2)}
 												{hasSubtasks && (
 													<span
 														className="text-xs ml-1"
@@ -405,7 +455,7 @@ const TaskHeader = ({
 										</tr>
 									)}
 
-									{!!totalCost && (
+									{shouldShowCost && (
 										<tr>
 											<th className="font-medium text-left align-top w-1 whitespace-nowrap pr-3 h-[24px]">
 												{t("chat:task.apiCost")}
@@ -417,7 +467,7 @@ const TaskHeader = ({
 															<div>
 																<div>
 																	{t("chat:costs.totalWithSubtasks", {
-																		cost: (aggregatedCost ?? totalCost).toFixed(2),
+																		cost: displayCost.toFixed(2),
 																	})}
 																</div>
 																{costBreakdown && (
@@ -426,14 +476,16 @@ const TaskHeader = ({
 															</div>
 														) : (
 															<div>
-																{t("chat:costs.total", { cost: totalCost.toFixed(2) })}
+																{t("chat:costs.total", {
+																	cost: displayCost.toFixed(2),
+																})}
 															</div>
 														)
 													}
 													side="top"
 													sideOffset={8}>
 													<span>
-														${(aggregatedCost ?? totalCost).toFixed(2)}
+														${displayCost.toFixed(2)}
 														{hasSubtasks && (
 															<span
 																className="text-xs ml-1"

@@ -83,7 +83,7 @@ const faqs: FAQItem[] = [
 			<>
 				Install Roo Code from the{" "}
 				<a
-					href="https://marketplace.visualstudio.com/items?itemName=RooVeterinaryInc.roo-cline"
+					href="https://marketplace.visualstudio.com/items?itemName=wook8170.roo-cline"
 					target="_blank"
 					rel="noopener noreferrer"
 					className="text-primary underline-offset-4 hover:underline">

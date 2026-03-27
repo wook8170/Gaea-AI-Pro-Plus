@@ -658,7 +658,7 @@ export const webviewMessageHandler = async (
 					let newValue = value
 
 					if (key === "language") {
-						newValue = value ?? "en"
+						newValue = value ?? "ko"
 						changeLanguage(newValue as Language)
 					} else if (key === "allowedCommands") {
 						const commands = value ?? []

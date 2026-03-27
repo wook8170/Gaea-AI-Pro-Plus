@@ -81,7 +81,7 @@ const mockClineProvider = {
 	cwd: "/mock/workspace",
 } as unknown as ClineProvider
 
-import { t } from "../../../i18n"
+import { changeLanguage, t } from "../../../i18n"
 
 vi.mock("vscode", () => {
 	const showInformationMessage = vi.fn()
@@ -118,6 +118,7 @@ vi.mock("../../../i18n", () => ({
 		}
 		return key
 	}),
+	changeLanguage: vi.fn(),
 }))
 
 vi.mock("fs/promises", () => {
@@ -149,6 +150,8 @@ import { getWorkspacePath } from "../../../utils/path"
 import { ensureSettingsDirectoryExists } from "../../../utils/globalContext"
 import { generateErrorDiagnostics } from "../diagnosticsHandler"
 import type { ModeConfig } from "@roo-code/types"
+
+const mockChangeLanguage = vi.mocked(changeLanguage)
 
 vi.mock("../../../utils/fs")
 vi.mock("../../../utils/path")
@@ -825,6 +828,34 @@ describe("webviewMessageHandler - mcpEnabled", () => {
 		})
 
 		expect((mockClineProvider as any).getMcpHub).toHaveBeenCalledTimes(1)
+		expect(mockClineProvider.postStateToWebview).toHaveBeenCalledTimes(1)
+	})
+})
+
+describe("webviewMessageHandler - language updateSettings", () => {
+	beforeEach(() => {
+		vi.clearAllMocks()
+	})
+
+	it("falls back to ko when language value is undefined", async () => {
+		await webviewMessageHandler(mockClineProvider, {
+			type: "updateSettings",
+			updatedSettings: { language: undefined },
+		})
+
+		expect(mockChangeLanguage).toHaveBeenCalledWith("ko")
+		expect(mockClineProvider.contextProxy.setValue).toHaveBeenCalledWith("language", "ko")
+		expect(mockClineProvider.postStateToWebview).toHaveBeenCalledTimes(1)
+	})
+
+	it("uses provided language value without fallback", async () => {
+		await webviewMessageHandler(mockClineProvider, {
+			type: "updateSettings",
+			updatedSettings: { language: "en" },
+		})
+
+		expect(mockChangeLanguage).toHaveBeenCalledWith("en")
+		expect(mockClineProvider.contextProxy.setValue).toHaveBeenCalledWith("language", "en")
 		expect(mockClineProvider.postStateToWebview).toHaveBeenCalledTimes(1)
 	})
 })

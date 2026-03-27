@@ -706,14 +706,14 @@ describe("ChatView - DismissibleUpsell Display Tests", () => {
 			clineMessages: [], // No active task
 		})
 
-		// Should not show DismissibleUpsell with less than 4 tasks
+		// Should not show DismissibleUpsell with less than 6 tasks
 		expect(queryByTestId("dismissible-upsell")).not.toBeInTheDocument()
 	})
 
 	it("shows DismissibleUpsell when user is not authenticated and has run 6 or more tasks", async () => {
 		const { getByTestId } = renderChatView()
 
-		// Hydrate state with user not authenticated and 4 tasks
+		// Hydrate state with user not authenticated and 6+ tasks
 		mockPostMessage({
 			cloudIsAuthenticated: false,
 			taskHistory: [
@@ -732,6 +732,28 @@ describe("ChatView - DismissibleUpsell Display Tests", () => {
 		await waitFor(() => {
 			expect(getByTestId("dismissible-upsell")).toBeInTheDocument()
 		})
+	})
+
+	it("shows RooTips regardless of task count on welcome screen", () => {
+		const { getByTestId } = renderChatView()
+
+		// Hydrate state with user not authenticated and 6+ tasks
+		mockPostMessage({
+			cloudIsAuthenticated: false,
+			taskHistory: [
+				{ id: "1", ts: Date.now() - 6000 },
+				{ id: "2", ts: Date.now() - 5000 },
+				{ id: "3", ts: Date.now() - 4000 },
+				{ id: "4", ts: Date.now() - 3000 },
+				{ id: "5", ts: Date.now() - 2000 },
+				{ id: "6", ts: Date.now() - 1000 },
+				{ id: "7", ts: Date.now() },
+			],
+			clineMessages: [], // No active task
+		})
+
+		// RooTips should be visible regardless of task count
+		expect(getByTestId("roo-tips")).toBeInTheDocument()
 	})
 
 	it("does not show DismissibleUpsell when there is an active task (regardless of auth status)", async () => {
@@ -790,7 +812,7 @@ describe("ChatView - DismissibleUpsell Display Tests", () => {
 	it("shows RooTips when user has fewer than 6 tasks (instead of DismissibleUpsell)", () => {
 		const { queryByTestId, getByTestId } = renderChatView()
 
-		// Hydrate state with user not authenticated but fewer than 4 tasks
+		// Hydrate state with user not authenticated but fewer than 6 tasks
 		mockPostMessage({
 			cloudIsAuthenticated: false,
 			taskHistory: [

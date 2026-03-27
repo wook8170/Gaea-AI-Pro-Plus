@@ -19,6 +19,25 @@ import type { VirtuosoHandle } from "react-virtuoso"
 const HYDRATION_WINDOW_MS = 600
 const HYDRATION_RETRY_WINDOW_MS = 160
 
+const SCROLL_DEBUG_LOCAL_STORAGE_KEY = "roo:scroll-debug"
+
+const isScrollDebugEnabled = () => {
+	try {
+		const win = window as Window & { __ROO_SCROLL_DEBUG__?: boolean }
+		return win.__ROO_SCROLL_DEBUG__ === true || window.localStorage.getItem(SCROLL_DEBUG_LOCAL_STORAGE_KEY) === "1"
+	} catch {
+		return false
+	}
+}
+
+const scrollDebugLog = (event: string, payload?: Record<string, unknown>) => {
+	if (!isScrollDebugEnabled()) {
+		return
+	}
+
+	console.debug("[scroll-lifecycle]", event, payload ?? {})
+}
+
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
@@ -114,6 +133,12 @@ export function useScrollLifecycle({
 		if (scrollPhaseRef.current === nextPhase) {
 			return
 		}
+
+		scrollDebugLog("phase-transition", {
+			from: scrollPhaseRef.current,
+			to: nextPhase,
+		})
+
 		scrollPhaseRef.current = nextPhase
 		setScrollPhase(nextPhase)
 	}, [])
@@ -124,7 +149,13 @@ export function useScrollLifecycle({
 	}, [transitionScrollPhase])
 
 	const enterUserBrowsingHistory = useCallback(
-		(_source: ScrollFollowDisengageSource) => {
+		(source: ScrollFollowDisengageSource) => {
+			scrollDebugLog("enter-user-browsing-history", {
+				source,
+				isAtBottom: isAtBottomRef.current,
+				currentPhase: scrollPhaseRef.current,
+			})
+
 			transitionScrollPhase("USER_BROWSING_HISTORY")
 			// Always show the scroll-to-bottom CTA when the user explicitly
 			// disengages. If they happen to still be at the physical bottom,
@@ -156,6 +187,12 @@ export function useScrollLifecycle({
 	)
 
 	const scrollToBottomAuto = useCallback(() => {
+		scrollDebugLog("scroll-to-bottom-auto", {
+			phase: scrollPhaseRef.current,
+			isAtBottom: isAtBottomRef.current,
+			isHydrating: isHydratingRef.current,
+		})
+
 		virtuosoRef.current?.scrollToIndex({
 			index: "LAST",
 			align: "end",
@@ -176,6 +213,12 @@ export function useScrollLifecycle({
 		if (!isMountedRef.current || !isHydratingRef.current) {
 			return
 		}
+
+		scrollDebugLog("finish-hydration-window", {
+			isAtBottom: isAtBottomRef.current,
+			phase: scrollPhaseRef.current,
+			retryUsed: hydrationRetryUsedRef.current,
+		})
 
 		if (scrollPhaseRef.current === "HYDRATING_PINNED_TO_BOTTOM") {
 			if (isAtBottomRef.current) {
@@ -200,6 +243,10 @@ export function useScrollLifecycle({
 	}, [clearHydrationWindow, enterAnchoredFollowing, scrollToBottomAuto])
 
 	const startHydrationWindow = useCallback(() => {
+		scrollDebugLog("start-hydration-window", {
+			phase: scrollPhaseRef.current,
+		})
+
 		isHydratingRef.current = true
 		hydrationRetryUsedRef.current = false
 		if (hydrationTimeoutRef.current !== null) {
@@ -311,6 +358,14 @@ export function useScrollLifecycle({
 			isAtBottomRef.current = isAtBottom
 
 			const currentPhase = scrollPhaseRef.current
+
+			scrollDebugLog("at-bottom-state-change", {
+				isAtBottom,
+				currentPhase,
+				isHydrating: isHydratingRef.current,
+				pointerScrollActive: pointerScrollActiveRef.current,
+				isStreaming,
+			})
 
 			if (!isAtBottom && isHydratingRef.current && currentPhase !== "USER_BROWSING_HISTORY") {
 				setShowScrollToBottom(false)

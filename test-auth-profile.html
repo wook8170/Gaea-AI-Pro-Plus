@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>테스트용 로그인 / 개인정보 수정 페이지</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1e40af;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --success: #059669;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    h1,
+    h2 {
+      margin: 0 0 12px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .msg {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .msg.success {
+      color: var(--success);
+    }
+
+    .msg.error {
+      color: var(--danger);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+      background: #f9fafb;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <section class="card" id="loginSection">
+      <h1>로그인</h1>
+      <p>테스트용 로그인입니다. 아래 계정으로 로그인하세요.</p>
+
+      <div class="hint">
+        아이디: <strong>demo</strong> / 비밀번호: <strong>1234</strong>
+      </div>
+
+      <div class="field">
+        <label for="username">아이디</label>
+        <input id="username" type="text" placeholder="아이디를 입력하세요" autocomplete="username" />
+      </div>
+
+      <div class="field">
+        <label for="password">비밀번호</label>
+        <input id="password" type="password" placeholder="비밀번호를 입력하세요" autocomplete="current-password" />
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="loginBtn">로그인</button>
+      </div>
+
+      <div id="loginMessage" class="msg hidden"></div>
+    </section>
+
+    <section class="card hidden" id="profileSection">
+      <h2>개인정보 수정</h2>
+      <p>로그인 후 개인정보를 수정하고 저장할 수 있습니다.</p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="name">이름</label>
+          <input id="name" type="text" placeholder="이름" />
+        </div>
+
+        <div class="field">
+          <label for="email">이메일</label>
+          <input id="email" type="email" placeholder="example@email.com" />
+        </div>
+
+        <div class="field">
+          <label for="phone">연락처</label>
+          <input id="phone" type="tel" placeholder="010-0000-0000" />
+        </div>
+
+        <div class="field">
+          <label for="birthdate">생년월일</label>
+          <input id="birthdate" type="date" />
+        </div>
+
+        <div class="field full">
+          <label for="address">주소</label>
+          <input id="address" type="text" placeholder="주소" />
+        </div>
+
+        <div class="field full">
+          <label for="bio">자기소개</label>
+          <textarea id="bio" placeholder="자기소개를 입력하세요"></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="saveBtn">저장</button>
+        <button class="btn-danger" id="logoutBtn">로그아웃</button>
+      </div>
+
+      <div id="profileMessage" class="msg hidden"></div>
+    </section>
+  </main>
+
+  <script>
+    const DEMO_USER = { username: "demo", password: "1234" };
+    const STORAGE_KEY = "demo-profile-data";
+
+    const loginSection = document.getElementById("loginSection");
+    const profileSection = document.getElementById("profileSection");
+    const loginMessage = document.getElementById("loginMessage");
+    const profileMessage = document.getElementById("profileMessage");
+
+    const inputs = {
+      username: document.getElementById("username"),
+      password: document.getElementById("password"),
+      name: document.getElementById("name"),
+      email: document.getElementById("email"),
+      phone: document.getElementById("phone"),
+      birthdate: document.getElementById("birthdate"),
+      address: document.getElementById("address"),
+      bio: document.getElementById("bio")
+    };
+
+    function showMessage(target, text, type) {
+      target.textContent = text;
+      target.classList.remove("hidden", "success", "error");
+      target.classList.add(type);
+    }
+
+    function hideMessage(target) {
+      target.textContent = "";
+      target.classList.add("hidden");
+      target.classList.remove("success", "error");
+    }
+
+    function loadProfile() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        return;
+      }
+
+      try {
+        const data = JSON.parse(raw);
+        inputs.name.value = data.name || "";
+        inputs.email.value = data.email || "";
+        inputs.phone.value = data.phone || "";
+        inputs.birthdate.value = data.birthdate || "";
+        inputs.address.value = data.address || "";
+        inputs.bio.value = data.bio || "";
+      } catch (err) {
+        console.error("저장된 프로필 로드 실패", err);
+      }
+    }
+
+    function saveProfile() {
+      const profile = {
+        name: inputs.name.value.trim(),
+        email: inputs.email.value.trim(),
+        phone: inputs.phone.value.trim(),
+        birthdate: inputs.birthdate.value,
+        address: inputs.address.value.trim(),
+        bio: inputs.bio.value.trim(),
+      };
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+      showMessage(profileMessage, "개인정보가 저장되었습니다.", "success");
+    }
+
+    function setLoggedIn(isLoggedIn) {
+      if (isLoggedIn) {
+        loginSection.classList.add("hidden");
+        profileSection.classList.remove("hidden");
+      } else {
+        loginSection.classList.remove("hidden");
+        profileSection.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      hideMessage(loginMessage);
+
+      const username = inputs.username.value.trim();
+      const password = inputs.password.value;
+
+      if (username === DEMO_USER.username && password === DEMO_USER.password) {
+        setLoggedIn(true);
+        loadProfile();
+        showMessage(profileMessage, "로그인되었습니다.", "success");
+      } else {
+        showMessage(loginMessage, "아이디 또는 비밀번호가 올바르지 않습니다.", "error");
+      }
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", saveProfile);
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      hideMessage(profileMessage);
+      inputs.password.value = "";
+      setLoggedIn(false);
+      showMessage(loginMessage, "로그아웃되었습니다.", "success");
+    });
+  </script>
+</body>
+
+</html>

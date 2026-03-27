@@ -1,18 +1,29 @@
 import * as vscode from "vscode"
 
 import { CodeActionName, CodeActionId } from "@roo-code/types"
+import { t } from "../i18n"
 import { Package } from "../shared/package"
 
 import { getCodeActionCommand } from "../utils/commands"
 import { EditorUtils } from "../integrations/editor/EditorUtils"
 
 export const TITLES: Record<CodeActionName, string> = {
-	EXPLAIN: "Explain with Roo Code",
-	FIX: "Fix with Roo Code",
-	IMPROVE: "Improve with Roo Code",
-	ADD_TO_CONTEXT: "Add to Roo Code",
-	NEW_TASK: "New Roo Code Task",
-} as const
+	get EXPLAIN() {
+		return t("common:codeActions.explain")
+	},
+	get FIX() {
+		return t("common:codeActions.fix")
+	},
+	get IMPROVE() {
+		return t("common:codeActions.improve")
+	},
+	get ADD_TO_CONTEXT() {
+		return t("common:codeActions.addToContext")
+	},
+	get NEW_TASK() {
+		return t("common:codeActions.newTask")
+	},
+}
 
 export class CodeActionProvider implements vscode.CodeActionProvider {
 	public static readonly providedCodeActionKinds = [
